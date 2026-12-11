@@ -1,41 +1,374 @@
-TrustHarbor
-SECURE DIGITAL TRANSACTIONS
-DEMO WORKSPACE · PROTOTYPE
-Dashboard
-Transactions
-Wallet
-Fee calculator
-Verification
-Settings
-How it works
-OVERVIEW
-Your workspace
-Good to see you, Alex. Here's what's happening with your transactions.
-Total transaction value
-$24,850
-Demo value
-Active transactions
-08
-Across all stages
-Completed
-32
-Demo transactions
-Pending review
-03
-Awaiting action
-Recent activity
-TRANSACTION
-AMOUNT
-STATUS
-Website design project
-$2,400
-In progress
-Digital services order
-$850
-Awaiting approval
-Consulting agreement
-$1,200
-Completed
-View transactions
-Important prototype notice: TrustHarbor shown here is a front-end demonstration only. It does not provide real escrow, custody, payments, withdrawals, transfers, or identity verification. Do not enter real financial or personal information.
-TrustHarbor · Secure Digital Transactions · Demonstration prototype
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08182d">
+<title>TrustHarbor — Secure Digital Transactions</title>
+
+<style>
+:root {
+  --navy:#08182d;
+  --panel:#102640;
+  --blue:#3b82f6;
+  --cyan:#22d3ee;
+  --ink:#eaf2ff;
+  --muted:#9fb2c9;
+  --line:#24415f;
+  --green:#34d399;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:#071629;
+  color:var(--ink);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header {
+  background:#0b2038;
+  border-bottom:1px solid var(--line);
+  padding:18px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.brand { font-weight:800; font-size:21px; }
+.brand span { color:var(--cyan); }
+.tag { color:var(--muted); font-size:12px; }
+nav {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:14px 20px;
+  background:#0a1d33;
+  border-bottom:1px solid var(--line);
+}
+nav button,.action {
+  border:1px solid var(--line);
+  background:#112b47;
+  color:var(--ink);
+  padding:10px 13px;
+  border-radius:9px;
+  cursor:pointer;
+  font-weight:600;
+}
+nav button.active,nav button:hover,.action.primary {
+  background:var(--blue);
+  border-color:var(--blue);
+  color:white;
+}
+main { max-width:1120px; margin:28px auto; padding:0 18px; }
+.eyebrow {
+  color:var(--cyan);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1.5px;
+  font-weight:700;
+}
+h1 { font-size:30px; margin:5px 0 4px; }
+h2 { font-size:20px; margin:0 0 14px; }
+.muted { color:var(--muted); }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:14px;
+  margin:22px 0;
+}
+.card {
+  background:linear-gradient(145deg,#112b47,#0d223a);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:19px;
+  box-shadow:0 10px 25px #0002;
+}
+.metric { font-size:27px; font-weight:800; margin-top:6px; }
+.metric-label { color:var(--muted); font-size:13px; }
+.panel {
+  background:#0d223a;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:20px;
+  margin:16px 0;
+}
+table { width:100%; border-collapse:collapse; }
+th,td {
+  text-align:left;
+  padding:12px 9px;
+  border-bottom:1px solid var(--line);
+}
+th { color:var(--muted); font-size:12px; text-transform:uppercase; }
+.status {
+  display:inline-block;
+  background:#123b3b;
+  color:#6ee7b7;
+  padding:4px 9px;
+  border-radius:20px;
+  font-size:12px;
+}
+.action { margin-top:10px; }
+.action.primary { background:linear-gradient(90deg,#2563eb,#0891b2); }
+input,select {
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#081a2d;
+  color:var(--ink);
+  margin:6px 0 14px;
+}
+label { display:block; color:var(--muted); font-size:13px; }
+.notice {
+  border-left:3px solid var(--cyan);
+  padding:12px 14px;
+  background:#102b43;
+  color:#c7d8eb;
+  border-radius:6px;
+  margin-top:20px;
+  font-size:13px;
+}
+.page { display:none; }
+.page.active { display:block; }
+footer {
+  text-align:center;
+  color:#7890aa;
+  padding:30px 15px;
+  font-size:12px;
+}
+@media(max-width:600px) {
+  h1 { font-size:25px; }
+  table { font-size:13px; }
+  th,td { padding:9px 5px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div>
+    <div class="brand">Trust<span>Harbor</span></div>
+    <div class="tag">SECURE DIGITAL TRANSACTIONS</div>
+  </div>
+  <div class="tag">DEMO WORKSPACE · PROTOTYPE</div>
+</header>
+
+<nav id="nav">
+  <button class="active" data-page="dashboard">Dashboard</button>
+  <button data-page="transactions">Transactions</button>
+  <button data-page="wallet">Wallet</button>
+  <button data-page="fees">Fee calculator</button>
+  <button data-page="verification">Verification</button>
+  <button data-page="settings">Settings</button>
+  <button data-page="how">How it works</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="page active">
+  <div class="eyebrow">Overview</div>
+  <h1>Your workspace</h1>
+  <div class="muted">Good to see you, Alex. Here's what's happening with your transactions.</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="metric-label">Total transaction value</div>
+      <div class="metric">$24,850</div>
+      <div class="muted">Demo value</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Active transactions</div>
+      <div class="metric">08</div>
+      <div class="muted">Across all stages</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Completed</div>
+      <div class="metric">32</div>
+      <div class="muted">Demo transactions</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Pending review</div>
+      <div class="metric">03</div>
+      <div class="muted">Awaiting action</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Recent activity</h2>
+    <table>
+      <thead>
+        <tr><th>Transaction</th><th>Amount</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Website design project</td><td>$2,400</td><td><span class="status">In progress</span></td></tr>
+        <tr><td>Digital services order</td><td>$850</td><td><span class="status">Awaiting approval</span></td></tr>
+        <tr><td>Consulting agreement</td><td>$1,200</td><td><span class="status">Completed</span></td></tr>
+      </tbody>
+    </table>
+    <button class="action primary" onclick="showPage('transactions')">View transactions</button>
+  </div>
+</section>
+
+<section id="transactions" class="page">
+  <div class="eyebrow">Manage deals</div>
+  <h1>Transactions</h1>
+  <p class="muted">Review the sample transactions in your workspace.</p>
+
+  <div class="panel">
+    <table>
+      <thead><tr><th>Transaction</th><th>Amount</th><th>Stage</th></tr></thead>
+      <tbody>
+        <tr><td>Website design project</td><td>$2,400</td><td><span class="status">In progress</span></td></tr>
+        <tr><td>Digital services order</td><td>$850</td><td><span class="status">Awaiting approval</span></td></tr>
+        <tr><td>Consulting agreement</td><td>$1,200</td><td><span class="status">Completed</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>Create demo transaction</h2>
+    <label>Transaction name</label>
+    <input id="txname" placeholder="e.g. Design project">
+    <label>Amount (USD)</label>
+    <input id="txamount" type="number" placeholder="500">
+    <button class="action primary" onclick="addTx()">Add demo transaction</button>
+    <p id="txmessage" class="muted"></p>
+  </div>
+</section>
+
+<section id="wallet" class="page">
+  <div class="eyebrow">Balances</div>
+  <h1>Wallet preview</h1>
+  <p class="muted">Illustrative balances only.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="metric-label">Bitcoin (BTC)</div>
+      <div class="metric">0.0842</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Ethereum (ETH)</div>
+      <div class="metric">1.2500</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Tether (USDT)</div>
+      <div class="metric">3,500.00</div>
+    </div>
+  </div>
+
+  <div class="notice">
+    This is a visual wallet preview. It is not connected to a blockchain and cannot receive, hold, or transfer funds.
+  </div>
+</section>
+
+<section id="fees" class="page">
+  <div class="eyebrow">Pricing tools</div>
+  <h1>Fee calculator</h1>
+
+  <div class="panel">
+    <label>Transaction amount (USD)</label>
+    <input id="amount" type="number" value="1000" min="0" oninput="calcFee()">
+
+    <label>Transaction category</label>
+    <select id="category" onchange="calcFee()">
+      <option value=".02">Standard — 2.0%</option>
+      <option value=".015">Business — 1.5%</option>
+      <option value=".01">Premium — 1.0%</option>
+      <option value=".025">Digital services — 2.5%</option>
+      <option value=".03">Other — 3.0%</option>
+    </select>
+
+    <h2 id="feeout">Estimated fee: $20.00</h2>
+    <p class="muted" id="totalout">Total including fee: $1,020.00</p>
+  </div>
+</section>
+
+<section id="verification" class="page">
+  <div class="eyebrow">Account checks</div>
+  <h1>Verification</h1>
+  <div class="panel">
+    <h2>Demo verification status</h2>
+    <span class="status">Not connected</span>
+    <p class="muted">This prototype does not collect identity documents or perform real identity checks.</p>
+  </div>
+</section>
+
+<section id="settings" class="page">
+  <div class="eyebrow">Preferences</div>
+  <h1>Settings</h1>
+  <div class="panel">
+    <h2>Workspace profile</h2>
+    <label>Display name</label>
+    <input value="Alex">
+    <label>Email address</label>
+    <input value="alex@example.com" disabled>
+    <p class="muted">Settings are for demonstration only.</p>
+  </div>
+</section>
+
+<section id="how" class="page">
+  <div class="eyebrow">Getting started</div>
+  <h1>How it works</h1>
+  <div class="grid">
+    <div class="card">
+      <h2>01 · Agree</h2>
+      <p class="muted">Buyer and seller agree on the work, amount and terms.</p>
+    </div>
+    <div class="card">
+      <h2>02 · Track</h2>
+      <p class="muted">The transaction dashboard illustrates progress through each stage.</p>
+    </div>
+    <div class="card">
+      <h2>03 · Complete</h2>
+      <p class="muted">The parties review the outcome and confirm completion in this demo.</p>
+    </div>
+  </div>
+</section>
+
+<div class="notice">
+  <strong>Important prototype notice:</strong>
+  TrustHarbor shown here is a front-end demonstration only. It does not provide real escrow, custody, payments, withdrawals, transfers, or identity verification. Do not enter real financial or personal information.
+</div>
+
+</main>
+
+<footer>
+  TrustHarbor · Secure Digital Transactions · Demonstration prototype
+</footer>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p =>
+    p.classList.toggle('active',p.id===id)
+  );
+  document.querySelectorAll('nav button').forEach(b =>
+    b.classList.toggle('active',b.dataset.page===id)
+  );
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('nav button').forEach(b =>
+  b.addEventListener('click',()=>showPage(b.dataset.page))
+);
+
+function calcFee() {
+  let a=Math.max(0,Number(document.getElementById('amount').value)||0);
+  let r=Number(document.getElementById('category').value);
+  let f=a*r;
+  document.getElementById('feeout').textContent='Estimated fee: $'+f.toFixed(2);
+  document.getElementById('totalout').textContent='Total including fee: $'+(a+f).toFixed(2);
+}
+
+function addTx() {
+  let n=document.getElementById('txname').value.trim();
+  let a=Number(document.getElementById('txamount').value);
+  document.getElementById('txmessage').textContent=
+    n&&a>0
+    ? 'Demo transaction "'+n+'" for $'+a.toFixed(2)+' added to this preview.'
+    : 'Please enter a name and an amount greater than zero.';
+}
+</script>
+
+</body>
+</html>
